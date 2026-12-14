@@ -94,9 +94,8 @@ def test_japanese_reproducible(sample_path: Path, tmp_path: Path, monkeypatch) -
     assert first_files == second_files
     for name in first_files:
         assert (first / name).read_bytes() == (second / name).read_bytes()
-    ifo = (first / first_files[0]).read_text(encoding="utf-8")
-    if "date=" in ifo:
-        assert "date=2024.12.14" in ifo
+    ifo = next(first.glob("*.ifo")).read_text(encoding="utf-8")
+    assert "date=2024.12.14" in ifo
 
 
 def test_hebrew_acceptance(hebrew_path: Path, tmp_path: Path) -> None:
