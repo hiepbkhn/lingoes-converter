@@ -99,6 +99,7 @@ The default profile is deliberately conservative:
 ```bash
 python -m pip install -e ".[dev]"
 pytest
+ruff check src tests
 ```
 
 The optional reference tests use local dictionaries and are skipped when the
